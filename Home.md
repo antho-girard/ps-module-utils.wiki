@@ -1,6 +1,6 @@
 _**Documentation in progress 🚧**_
 
-PS Module Utils offers abstract classes, interfaces and some useful methods that make PrestaShio module development easier & quicker.
+PS Module Utils offers abstract classes, interfaces and some useful methods that make PrestaShop module development easier & quicker.
 
 For example, it helps structure the logic of the installation process (order statuses, carriers, menus creation, tables creation, default configuration etc...). It also handles the storage, the update & the retrieval of the module's settings.
 

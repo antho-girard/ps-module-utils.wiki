@@ -1,4 +1,4 @@
-_**Documentation in progress 🚧 **_
+_**Documentation in progress 🚧**_
 
 PS Module Utils offers abstract classes, interfaces and some useful methods that make PrestaShio module development easier & quicker.
 

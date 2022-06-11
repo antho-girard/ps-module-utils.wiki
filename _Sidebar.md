@@ -1,3 +1,4 @@
 Menus
 
 [[Introduction|Home]]
+[[Setup]]

@@ -25,7 +25,7 @@ Edit & complete your `composer.json` file. Do not forget to disable the `prepend
 
 File `modules/yourmodule/yourmodule.php`
 
-Make the class extend one these, depending on the type of module you're developing:
+Make the class extend one of these, depending on the type of module you're developing:
 
 - `AG\PSModuleUtils\Module\ModuleExtended`
 - `AG\PSModuleUtils\Module\CarrierModuleExtended`

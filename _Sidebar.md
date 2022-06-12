@@ -8,7 +8,7 @@
 
 **Logger**
 
-Configuration _(in progress)_<br>
+[[Logs configuration]]<br>
 
 **Settings**
 

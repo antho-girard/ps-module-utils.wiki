@@ -3,8 +3,8 @@
 **Intro**
 
 [[Introduction|Home]]<br>
-[[Setup]]<br>
 [[Module extended]]<br>
+[[Setup]]<br>
 
 **Logger**
 

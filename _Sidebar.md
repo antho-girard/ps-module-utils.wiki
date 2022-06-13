@@ -8,7 +8,7 @@
 
 **Logger**
 
-[[Logs configuration]]<br>
+[[Adding logs]]<br>
 
 **Settings**
 

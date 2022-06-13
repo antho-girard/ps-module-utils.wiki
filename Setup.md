@@ -61,4 +61,8 @@ $this->description = $this->l('Your module description');
 ## First installation
 
 To make sure everything you've done up until now is good, go & try to install the module.
+
+## Next
+
+[[Adding logs]]
  

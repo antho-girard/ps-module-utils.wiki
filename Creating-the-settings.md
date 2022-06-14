@@ -13,7 +13,9 @@ This method is called when settings are loaded and must return the object itself
 Example:
 
 ```php
-<?php
+<?PHP
+
+namespace Your\Namespace;
 
 use AG\PSModuleUtils\Settings\AbstractSettings;
 

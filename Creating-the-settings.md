@@ -13,7 +13,7 @@ This method is called when settings are loaded and must return the object itself
 Example:
 
 ```php
-<?PHP
+<?php
 
 use AG\PSModuleUtils\Settings\AbstractSettings;
 

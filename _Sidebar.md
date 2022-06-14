@@ -12,7 +12,7 @@
 
 **Settings**
 
-Entities _(in progress)_<br>
+[[Creating the settings]]<br>
 Load settings _(in progress)_<br>
 Update settings _(in progress)_<br>
 Configuration page _(in progress)_<br>

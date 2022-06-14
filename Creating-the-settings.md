@@ -13,10 +13,14 @@ This method is called when settings are loaded and must return the object itself
 Example:
 
 ```php
+<?PHP
+
+use AG\PSModuleUtils\Settings\AbstractSettings;
+
 /**
  * Class Settings
  */
-class  Settings extends AbstractSettings
+class Settings extends AbstractSettings
 {
     /** @var Account $account */
     public $account;

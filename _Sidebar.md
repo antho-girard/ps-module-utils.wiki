@@ -13,6 +13,7 @@
 **Settings**
 
 [[Creating the settings]]<br>
+[[Creating the services configuration]]<br>
 Load settings _(in progress)_<br>
 Update settings _(in progress)_<br>
 Configuration page _(in progress)_<br>

@@ -1,8 +1,5 @@
-In order to use the library properly, you need your module to extend one of the Extended classes:
-- `AG\PSModuleUtils\Module\ModuleExtended`
-- `AG\PSModuleUtils\Module\CarrierModuleExtended`
-- `AG\PSModuleUtils\Module\PaymentModuleExtended`
+In order to use the library properly, you need your module to use the provided `trait` in the main classes of your module: `AG\PSModuleUtils\Module\TraitModuleExtended` 
 
-These classes extend the native `Module`, `CarrierModule` & `PaymentModule` classes and have extra methods that help handle install/uninstall processes, display configuration page and use the service container.
+This trait has extra methods that help handle install/uninstall processes, display configuration page and use the service container.
 
 To learn more about that, check this `Trait`: https://github.com/antho-girard/ps-module-utils/blob/master/lib/Module/TraitModuleExtended.php

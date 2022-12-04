@@ -10,7 +10,7 @@ First, create the following directories:
 
 ## `yml` files
 
-Then, create two `.yml` files: `front.yml` & `admin.yml` in the front & back directories you previously created, and fill them with this content.
+Then, create two `.yml` files: `services.yml` in the front & back directories you previously created, and fill them with this content.
 
 ```yml
 imports:

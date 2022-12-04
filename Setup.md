@@ -32,16 +32,15 @@ Make the class extend one of these, depending on the type of module you're devel
 - `AG\PSModuleUtils\Module\PaymentModuleExtended`
 
 ```php
-use AG\PSModuleUtils\Module\ModuleExtended;
-
 require_once __DIR__.'/vendor/autoload.php';
 
 if (!defined('_PS_VERSION_')) {
     exit;
 }
 
-class YourModule extends ModuleExtended
+class YourModule extends Module
 {
+    use AG\PSModuleUtils\Module\TraitModuleExtended;
 }
 ```
 

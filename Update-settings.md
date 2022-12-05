@@ -1,3 +1,5 @@
+## Classes
+
 Create as many classes as you have sub-objects in your `Settings` class. They need to extend `AbstractSettingsUpdater` and implement three methods.
 
 ```php
@@ -16,3 +18,6 @@ Create as many classes as you have sub-objects in your `Settings` class. They ne
         \Configuration::updateValue('YOUR_MODULE_CONFG_KEY', $this->json, false, $idShopGroup, $idShop);
     }
 ```
+
+## Services
+

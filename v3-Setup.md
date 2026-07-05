@@ -1,13 +1,15 @@
-# v3 — Setup
+# v2 & v3 — Setup
 
-> Legacy line — see [v4 Setup](v4-Setup) for new modules.
+> Classic API — see [v4 Setup](v4-Setup) for new PrestaShop 9 modules.
 
 _We assume you are at the root of a PrestaShop project._
 
 ## Initial steps
 
 1. Create a directory in `modules` named after your module, and `cd` into it.
-2. Install the package with Composer: `composer require anthogirard/ps-module-utils:^3.0`
+2. Install the package with Composer, matching your PrestaShop version:
+   - PrestaShop 9: `composer require anthogirard/ps-module-utils:^3.0`
+   - PrestaShop 8: `composer require anthogirard/ps-module-utils:^2.0`
 3. Create the module's main PHP file (matching the directory name).
 
 ## Composer

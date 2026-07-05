@@ -18,7 +18,7 @@
 
 ---
 
-### 📘 v3 (legacy)
+### 📘 v2 & v3 (classic)
 
 [[Overview|v3-Home]]<br>
 [[Setup|v3-Setup]]<br>

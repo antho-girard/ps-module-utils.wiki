@@ -1,10 +1,17 @@
-# v3 — Overview
+# v2 & v3 — Overview
 
-> **Legacy line, kept for maintenance.** For new modules, use the [v4 documentation](v4-Home).
+> **This is the classic API.** It covers both the **v2** line (PrestaShop 8) and the **v3** line
+> (PrestaShop 9 — a straight port of v2, same API). For **new** PrestaShop 9 modules, prefer the
+> [v4 documentation](v4-Home) (native rewrite).
 
-The v3 line offers abstract classes, interfaces and helpers that make PrestaShop module development
-easier: it structures the install process (order statuses, carriers, menus, tables, default
-configuration), and handles storing, updating and retrieving the module's settings.
+The classic line offers abstract classes, interfaces and helpers that make PrestaShop module
+development easier: it structures the install process (order statuses, carriers, menus, tables,
+default configuration), and handles storing, updating and retrieving the module's settings.
+
+| Package version | PrestaShop |
+|---|---|
+| v2.x | 8.x |
+| v3.x | 9.x (port of v2) |
 
 ## How v3 works
 

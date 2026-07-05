@@ -15,9 +15,10 @@ Native **PrestaShop 9 / PHP 8**. Attribute-driven configuration (`#[ConfigKey]` 
 `#[Assert]`), a deterministic serializer, and port/adapter install helpers. **Start here for new
 modules.** Published as a pre-release — see the note above.
 
-## 📘 [v3 — legacy](v3-Home)
+## 📘 [v2 & v3 — classic](v3-Home)
 
-For modules still running on the v3 line (PrestaShop 1.7 / 8). Kept for maintenance.
+The classic API. **v2** targets PrestaShop 8; **v3** is its port to PrestaShop 9 (same API). This
+documentation applies to both.
 
 ## 🔀 [Migrating v3 → v4](Migrating-v3-to-v4)
 

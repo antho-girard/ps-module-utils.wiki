@@ -42,8 +42,10 @@ class Installer extends AbstractInstaller
 
     public function applyDefaultConfiguration(): void
     {
+        // Global seeding: the defaults become the fallback for every shop. See Default values for
+        // the global-vs-contextual trade-off.
         SettingsFactory::updater(PrestaShopConfigurationStorage::create())
-            ->persistFromArray(Settings::class, $this->defaults['configuration']);
+            ->persistFromArrayGlobal(Settings::class, $this->defaults['configuration']);
 
         $this->getLogger()->info('Default configuration applied');
     }

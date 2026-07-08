@@ -52,8 +52,8 @@ configuration:
 ## Applying it
 
 In your `Installer` (see [Installer](v4-Installer)), implement `applyDefaultConfiguration()` and hand
-the `configuration` array to `persistFromArray()`. Defaults are often intentionally incomplete (e.g.
-a blank API key), so use the **non-validating** `persistFromArray()` — not `saveFromArray()`:
+the `configuration` array to the updater. Defaults are often intentionally incomplete (e.g. a blank
+API key), so use a **non-validating** method (`persistFromArray*`) — not `saveFromArray()`:
 
 ```php
 <?php
@@ -75,7 +75,7 @@ class Installer extends AbstractInstaller
     public function applyDefaultConfiguration(): void
     {
         SettingsFactory::updater(PrestaShopConfigurationStorage::create())
-            ->persistFromArray(Settings::class, $this->defaults['configuration']);
+            ->persistFromArrayGlobal(Settings::class, $this->defaults['configuration']);
 
         $this->getLogger()->info('Default configuration applied');
     }
@@ -85,9 +85,28 @@ class Installer extends AbstractInstaller
 `$this->defaults` is the parsed `install/defaults.yml`, made available to the installer
 automatically. `$this->defaults['configuration']` is the array shown above.
 
-> **Why `persistFromArray` and not hard-coded PHP defaults?** The YAML stays readable, lives next to
-> the module, and is the single source of truth for both install seeding and documentation. It also
-> denormalizes straight into the full graph — polymorphic entries included.
+> **Why `persistFromArrayGlobal` and not hard-coded PHP defaults?** The YAML stays readable, lives
+> next to the module, and is the single source of truth for both install seeding and documentation.
+> It also denormalizes straight into the full graph — polymorphic entries included.
+
+### Global vs contextual seeding (multistore)
+
+There are two ways to seed, and **the choice is the module's** — pick the one that matches how your
+module is meant to be used:
+
+| Method | Where the defaults are written | Use when |
+|---|---|---|
+| **`persistFromArrayGlobal()`** *(recommended default)* | always the **all-shops (global)** level | you want every shop — including shops added later — to inherit a baseline. This is the safe default. |
+| `persistFromArray()` | the **current install context** (all-shops, group, or the single shop the merchant installs on) | you want the defaults to follow the merchant's install scope: a deliberate single-shop install seeds only that shop. |
+
+Why this matters: in multistore, `persistFromArray()` follows the shop context of the install (see
+[Loading settings](v4-Loading-settings)). If a merchant installs the module on a single shop, it
+seeds only that shop — which is correct if that is the intent, but leaves the other shops without the
+YAML defaults (they fall back to the DTO's PHP property defaults on load). `persistFromArrayGlobal()`
+sidesteps this by always writing the global level, which every shop reads as a fallback.
+
+> In a **mono-shop** (non-multistore) install the two behave identically — PrestaShop stores config
+> at the global level regardless. The distinction only appears in multistore.
 
 ## Re-running defaults
 

@@ -5,7 +5,8 @@ bound to your settings object validates through those same attributes, so after 
 you just `persist()` — no duplicated rules, no manual `Tools::getValue()` parsing.
 
 This page builds a complete configuration screen with **one form per tab**, each with its own Save
-button, persisting the whole `Settings` object so untouched sections are preserved.
+button. Each tab persists **only its own section** (`persistProperty()`) so saving one tab never
+rewrites the others — which matters in multistore (see the note below).
 
 ## Route
 
@@ -25,7 +26,7 @@ admin_yourmodule_configuration:
 ## Controller
 
 Inject the library's `SettingsLoader` / `SettingsUpdater`. Build one form per editable section, bind
-each to its sub-object, and on submit persist the **whole** loaded object.
+each to its sub-object, and on submit persist **only that section** with `persistProperty()`.
 
 ```php
 <?php
@@ -81,8 +82,9 @@ class ConfigurationController extends PrestaShopAdminController
 
         if ($form->isSubmitted() && $form->isValid()) {
             // Validated by the form via the DTO's #[Assert] — persist without re-validating.
-            // The full object is persisted, so sections not bound by this form are preserved.
-            $this->updater->persist($settings);
+            // Persist ONLY this section (the tab name is the settings property): the other keys are
+            // left untouched, so saving one tab never rewrites (or, in multistore, pins) the others.
+            $this->updater->persistProperty($settings, $tab);
             $this->addFlash('success', 'Settings updated.');
 
             return $this->redirectToRoute('admin_yourmodule_configuration', ['tab' => $tab]);
@@ -161,9 +163,9 @@ $builder
 ```
 
 > **Polymorphic collections** (e.g. `payment`) are not a standard Symfony Form case. The simplest
-> approach is to leave them out of the form: because the controller loads the full `Settings` and
-> only binds the mapped sections, an unbound section is preserved untouched on save. Edit it with a
-> dedicated per-type UI or a JSON editor if needed.
+> approach is to leave them out of the form: since each tab persists only its own section
+> (`persistProperty`), a section that no tab writes is simply never touched. Edit it with a dedicated
+> per-type UI or a JSON editor if needed.
 
 ## Template
 

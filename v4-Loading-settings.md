@@ -60,10 +60,21 @@ $loader = SettingsFactory::loader(PrestaShopConfigurationStorage::create());
 $settings = $loader->load(Settings::class);
 ```
 
+## Multistore: context and fallback
+
+Called without a shop id, `load()` follows the **current shop context** (mono-shop, group or
+all-shops), mirroring PrestaShop's native configuration. So in a shop context it reads that shop's
+values — and PrestaShop resolves each key with a **fallback chain**: shop → shop group → global. A
+shop that has no per-shop override transparently reads the global (install-seeded) value.
+
+That fallback is exactly why install defaults are seeded globally (see
+[Default values](v4-Default-values)): they become the baseline every shop inherits until it defines
+its own override.
+
 ## Loading for a specific shop / shop group
 
-`load()` accepts an optional shop and shop-group id (multistore). Omit them to use the current
-context:
+`load()` also accepts an explicit shop and shop-group id, to read a given shop regardless of the
+current context:
 
 ```php
 public function load(string $settingsClass, ?int $idShop = null, ?int $idShopGroup = null): AbstractSettings
@@ -78,7 +89,8 @@ $settingsForShop2 = $loader->load(Settings::class, idShop: 2);
 - Every `#[ConfigKey]` property is deserialized into its declared type.
 - Arrays of objects are rebuilt element by element; polymorphic collections get their concrete
   classes (from the discriminator).
-- Missing keys (never-saved / brand-new install) fall back to the defaults declared on the classes.
+- Missing keys (no per-shop value, no group value, no global value — e.g. a brand-new install) fall
+  back to the defaults declared on the classes (the DTO's PHP property defaults).
 - `postLoading()` is invoked on the root object before it is returned.
 
 ## Turning settings back into an array
